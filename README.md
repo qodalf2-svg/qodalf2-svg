@@ -5,7 +5,15 @@
     <img alt="fauzanxd" src="./assets/banner-dark.svg" width="100%" />
   </picture>
 
-  <br /><br />
+  <br />
+
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=500&size=15&duration=3000&pause=1100&color=79C0FF&center=true&vCenter=true&width=640&height=34&lines=fomo+%E2%86%92+penasaran+%E2%86%92+nyoba+%E2%86%92+build+%E2%86%92+repeat;ngulik+web+apps%2C+scrapers%2C+whatsapp+bots+%26+android;typescript+%C2%B7+javascript+%C2%B7+kotlin+%C2%B7+node.js;pass+01+%C2%B7+klaten%2C+indonesia" />
+    <source media="(prefers-color-scheme: light)" srcset="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=500&size=15&duration=3000&pause=1100&color=0969DA&center=true&vCenter=true&width=640&height=34&lines=fomo+%E2%86%92+penasaran+%E2%86%92+nyoba+%E2%86%92+build+%E2%86%92+repeat;ngulik+web+apps%2C+scrapers%2C+whatsapp+bots+%26+android;typescript+%C2%B7+javascript+%C2%B7+kotlin+%C2%B7+node.js;pass+01+%C2%B7+klaten%2C+indonesia" />
+    <img alt="Typing SVG" src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=500&size=15&duration=3000&pause=1100&color=79C0FF&center=true&vCenter=true&width=640&height=34&lines=fomo+%E2%86%92+penasaran+%E2%86%92+nyoba+%E2%86%92+build+%E2%86%92+repeat" />
+  </picture>
+
+  <br />
 
   <a href="https://qodrialfauja.my.id">
     <img src="https://img.shields.io/badge/Website-qodrialfauja.my.id-161b22?style=flat-square&logo=googlechrome&logoColor=79c0ff" alt="Website" />
@@ -65,5 +73,25 @@ Pelajar dari Klaten yang doyan ngulik hal baru — mulai dari web interaktif, mo
     <source media="(prefers-color-scheme: dark)" srcset="./assets/stats-dark.svg" />
     <source media="(prefers-color-scheme: light)" srcset="./assets/stats-light.svg" />
     <img alt="fauzanxd GitHub stats" src="./assets/stats-dark.svg" width="100%" />
+  </picture>
+</div>
+
+<br />
+
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/snake-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/snake-light.svg" />
+    <img alt="Contribution snake animation" src="./assets/snake-dark.svg" width="100%" />
+  </picture>
+</div>
+
+<br />
+
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/footer-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/footer-light.svg" />
+    <img alt="fauzanxd animated wave footer" src="./assets/footer-dark.svg" width="100%" />
   </picture>
 </div>

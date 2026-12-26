@@ -4,6 +4,12 @@
     .body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-weight: 500; }
     .num { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-weight: 700; }
     .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes growBar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+    .liveDot { animation: pulse 2.2s ease-in-out infinite; }
+    .fade { animation: fadeIn 0.45s ease-out both; }
+    .barGrow { transform-origin: 0 0; animation: growBar 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both; }
   </style>
   <defs>
     <clipPath id="langBar">
@@ -13,28 +19,37 @@
 
   <rect x="0.75" y="0.75" width="415.5" height="188.5" rx="12" fill="#0d1117" stroke="#21262d" stroke-width="1.5"/>
   <text x="24" y="34" fill="#f0f6fc" font-size="14" class="heading">GitHub Activity</text>
+  <circle cx="326" cy="30" r="3.5" fill="#3fb950" class="liveDot"/>
   <text x="392" y="34" text-anchor="end" fill="#8b949e" font-size="10.5" class="mono">LIVE SYNC</text>
   <g transform="translate(24, 52)">
     
       <g transform="translate(0, 0)">
-        <rect width="176" height="46" rx="8" fill="#161b22" stroke="#21262d" stroke-width="1"/>
-        <text x="12" y="18" fill="#8b949e" font-size="10.5" class="mono">Total Contributions</text>
-        <text x="12" y="37" fill="#f0f6fc" font-size="16" class="num">99</text>
+        <g class="fade" style="animation-delay:0.15s">
+          <rect width="176" height="46" rx="8" fill="#161b22" stroke="#21262d" stroke-width="1"/>
+          <text x="12" y="18" fill="#8b949e" font-size="10.5" class="mono">Total Contributions</text>
+          <text x="12" y="37" fill="#f0f6fc" font-size="16" class="num">100</text>
+        </g>
       </g>
       <g transform="translate(188, 0)">
-        <rect width="176" height="46" rx="8" fill="#161b22" stroke="#21262d" stroke-width="1"/>
-        <text x="12" y="18" fill="#8b949e" font-size="10.5" class="mono">Commits (Year)</text>
-        <text x="12" y="37" fill="#f0f6fc" font-size="16" class="num">84</text>
+        <g class="fade" style="animation-delay:0.25s">
+          <rect width="176" height="46" rx="8" fill="#161b22" stroke="#21262d" stroke-width="1"/>
+          <text x="12" y="18" fill="#8b949e" font-size="10.5" class="mono">Commits (Year)</text>
+          <text x="12" y="37" fill="#f0f6fc" font-size="16" class="num">84</text>
+        </g>
       </g>
       <g transform="translate(0, 56)">
-        <rect width="176" height="46" rx="8" fill="#161b22" stroke="#21262d" stroke-width="1"/>
-        <text x="12" y="18" fill="#8b949e" font-size="10.5" class="mono">Public Repositories</text>
-        <text x="12" y="37" fill="#f0f6fc" font-size="16" class="num">10</text>
+        <g class="fade" style="animation-delay:0.35s">
+          <rect width="176" height="46" rx="8" fill="#161b22" stroke="#21262d" stroke-width="1"/>
+          <text x="12" y="18" fill="#8b949e" font-size="10.5" class="mono">Public Repositories</text>
+          <text x="12" y="37" fill="#f0f6fc" font-size="16" class="num">11</text>
+        </g>
       </g>
       <g transform="translate(188, 56)">
-        <rect width="176" height="46" rx="8" fill="#161b22" stroke="#21262d" stroke-width="1"/>
-        <text x="12" y="18" fill="#8b949e" font-size="10.5" class="mono">Pull Requests</text>
-        <text x="12" y="37" fill="#f0f6fc" font-size="16" class="num">2</text>
+        <g class="fade" style="animation-delay:0.45s">
+          <rect width="176" height="46" rx="8" fill="#161b22" stroke="#21262d" stroke-width="1"/>
+          <text x="12" y="18" fill="#8b949e" font-size="10.5" class="mono">Pull Requests</text>
+          <text x="12" y="37" fill="#f0f6fc" font-size="16" class="num">2</text>
+        </g>
       </g>
   </g>
 
@@ -45,40 +60,52 @@
   <g transform="translate(458, 54)">
     <rect width="368" height="10" rx="5" fill="#21262d"/>
     <g clip-path="url(#langBar)">
-      <rect x="0.0" y="0" width="149.2" height="10" fill="#3178c6"/>
-        <rect x="149.2" y="0" width="138.6" height="10" fill="#f1e05a"/>
-        <rect x="287.7" y="0" width="49.6" height="10" fill="#A97BFF"/>
-        <rect x="337.4" y="0" width="17.0" height="10" fill="#663399"/>
+      <g class="barGrow">
+        <rect x="0.0" y="0" width="148.7" height="10" fill="#3178c6"/>
+        <rect x="148.7" y="0" width="139.2" height="10" fill="#f1e05a"/>
+        <rect x="288.0" y="0" width="49.5" height="10" fill="#A97BFF"/>
+        <rect x="337.5" y="0" width="16.9" height="10" fill="#663399"/>
         <rect x="354.4" y="0" width="13.6" height="10" fill="#e34c26"/>
+      </g>
     </g>
   </g>
 
   <g transform="translate(458, 86)">
     
       <g transform="translate(0, 0)">
-        <circle cx="5" cy="5" r="4.5" fill="#3178c6"/>
-        <text x="16" y="9" fill="#c9d1d9" font-size="12" class="body">TypeScript</text>
-        <text x="168" y="9" text-anchor="end" fill="#8b949e" font-size="11.5" class="mono">40.5%</text>
+        <g class="fade" style="animation-delay:0.35s">
+          <circle cx="5" cy="5" r="4.5" fill="#3178c6"/>
+          <text x="16" y="9" fill="#c9d1d9" font-size="12" class="body">TypeScript</text>
+          <text x="168" y="9" text-anchor="end" fill="#8b949e" font-size="11.5" class="mono">40.4%</text>
+        </g>
       </g>
       <g transform="translate(188, 0)">
-        <circle cx="5" cy="5" r="4.5" fill="#f1e05a"/>
-        <text x="16" y="9" fill="#c9d1d9" font-size="12" class="body">JavaScript</text>
-        <text x="168" y="9" text-anchor="end" fill="#8b949e" font-size="11.5" class="mono">37.7%</text>
+        <g class="fade" style="animation-delay:0.43s">
+          <circle cx="5" cy="5" r="4.5" fill="#f1e05a"/>
+          <text x="16" y="9" fill="#c9d1d9" font-size="12" class="body">JavaScript</text>
+          <text x="168" y="9" text-anchor="end" fill="#8b949e" font-size="11.5" class="mono">37.8%</text>
+        </g>
       </g>
       <g transform="translate(0, 24)">
-        <circle cx="5" cy="5" r="4.5" fill="#A97BFF"/>
-        <text x="16" y="9" fill="#c9d1d9" font-size="12" class="body">Kotlin</text>
-        <text x="168" y="9" text-anchor="end" fill="#8b949e" font-size="11.5" class="mono">13.5%</text>
+        <g class="fade" style="animation-delay:0.51s">
+          <circle cx="5" cy="5" r="4.5" fill="#A97BFF"/>
+          <text x="16" y="9" fill="#c9d1d9" font-size="12" class="body">Kotlin</text>
+          <text x="168" y="9" text-anchor="end" fill="#8b949e" font-size="11.5" class="mono">13.5%</text>
+        </g>
       </g>
       <g transform="translate(188, 24)">
-        <circle cx="5" cy="5" r="4.5" fill="#663399"/>
-        <text x="16" y="9" fill="#c9d1d9" font-size="12" class="body">CSS</text>
-        <text x="168" y="9" text-anchor="end" fill="#8b949e" font-size="11.5" class="mono">4.6%</text>
+        <g class="fade" style="animation-delay:0.59s">
+          <circle cx="5" cy="5" r="4.5" fill="#663399"/>
+          <text x="16" y="9" fill="#c9d1d9" font-size="12" class="body">CSS</text>
+          <text x="168" y="9" text-anchor="end" fill="#8b949e" font-size="11.5" class="mono">4.6%</text>
+        </g>
       </g>
       <g transform="translate(0, 48)">
-        <circle cx="5" cy="5" r="4.5" fill="#e34c26"/>
-        <text x="16" y="9" fill="#c9d1d9" font-size="12" class="body">HTML</text>
-        <text x="168" y="9" text-anchor="end" fill="#8b949e" font-size="11.5" class="mono">3.7%</text>
+        <g class="fade" style="animation-delay:0.67s">
+          <circle cx="5" cy="5" r="4.5" fill="#e34c26"/>
+          <text x="16" y="9" fill="#c9d1d9" font-size="12" class="body">HTML</text>
+          <text x="168" y="9" text-anchor="end" fill="#8b949e" font-size="11.5" class="mono">3.7%</text>
+        </g>
       </g>
   </g>
 </svg>

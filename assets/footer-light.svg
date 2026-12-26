@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="850" height="104" viewBox="0 0 850 104" fill="none">
+  <style>
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    @keyframes waveBack { 0% { transform: translateX(0); } 100% { transform: translateX(-850px); } }
+    @keyframes waveFront { 0% { transform: translateX(-850px); } 100% { transform: translateX(0); } }
+    .w1 { animation: waveBack 14s linear infinite; }
+    .w2 { animation: waveFront 9s linear infinite; }
+  </style>
+  <defs>
+    <linearGradient id="gBack" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0969da" stop-opacity="0.14"/>
+      <stop offset="50%" stop-color="#8250df" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#0969da" stop-opacity="0.14"/>
+    </linearGradient>
+    <linearGradient id="gFront" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0969da" stop-opacity="0.22"/>
+      <stop offset="50%" stop-color="#2da44e" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#0969da" stop-opacity="0.22"/>
+    </linearGradient>
+    <clipPath id="clip">
+      <rect width="850" height="104" rx="12"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#clip)">
+    <rect width="850" height="104" rx="12" fill="#ffffff"/>
+
+    <g class="w1">
+      <path d="M0 44 C140 16, 285 74, 425 44 C565 14, 710 74, 850 44 C990 16, 1135 74, 1275 44 C1415 14, 1560 74, 1700 44 L1700 104 L0 104 Z" fill="url(#gBack)"/>
+    </g>
+    <g class="w2">
+      <path d="M0 58 C140 82, 285 30, 425 58 C565 86, 710 30, 850 58 C990 82, 1135 30, 1275 58 C1415 86, 1560 30, 1700 58 L1700 104 L0 104 Z" fill="url(#gFront)"/>
+    </g>
+
+    <rect x="0.75" y="0.75" width="848.5" height="102.5" rx="11.25" stroke="#d0d7de" stroke-width="1.5"/>
+    <text x="425" y="84" text-anchor="middle" fill="#24292f" font-size="11.5" class="mono">fauzanxd · klaten, id · qodrialfauja.my.id</text>
+  </g>
+</svg>

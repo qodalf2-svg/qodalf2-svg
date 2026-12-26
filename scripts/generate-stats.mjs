@@ -44,22 +44,20 @@ const THEMES = {
     bg: "#0d1117",
     card: "#161b22",
     border: "#21262d",
-    divider: "#30363d",
     title: "#f0f6fc",
     text: "#c9d1d9",
     muted: "#8b949e",
-    accent: "#58a6ff",
+    dot: "#3fb950",
     barBg: "#21262d",
   },
   light: {
     bg: "#ffffff",
     card: "#f6f8fa",
     border: "#d0d7de",
-    divider: "#d0d7de",
     title: "#1f2328",
     text: "#24292f",
     muted: "#57606a",
-    accent: "#0969da",
+    dot: "#1a7f37",
     barBg: "#eaeef2",
   },
 };
@@ -90,11 +88,14 @@ function renderStatsSvg(stats, theme) {
       const row = Math.floor(idx / 2);
       const x = col * 188;
       const y = row * 24;
+      const delay = (0.35 + idx * 0.08).toFixed(2);
       return `
       <g transform="translate(${x}, ${y})">
-        <circle cx="5" cy="5" r="4.5" fill="${lang.color}"/>
-        <text x="16" y="9" fill="${theme.text}" font-size="12" class="body">${escapeXml(lang.name)}</text>
-        <text x="168" y="9" text-anchor="end" fill="${theme.muted}" font-size="11.5" class="mono">${lang.pct.toFixed(1)}%</text>
+        <g class="fade" style="animation-delay:${delay}s">
+          <circle cx="5" cy="5" r="4.5" fill="${lang.color}"/>
+          <text x="16" y="9" fill="${theme.text}" font-size="12" class="body">${escapeXml(lang.name)}</text>
+          <text x="168" y="9" text-anchor="end" fill="${theme.muted}" font-size="11.5" class="mono">${lang.pct.toFixed(1)}%</text>
+        </g>
       </g>`;
     })
     .join("");
@@ -112,11 +113,14 @@ function renderStatsSvg(stats, theme) {
       const row = Math.floor(idx / 2);
       const x = col * 188;
       const y = row * 56;
+      const delay = (0.15 + idx * 0.1).toFixed(2);
       return `
       <g transform="translate(${x}, ${y})">
-        <rect width="176" height="46" rx="8" fill="${theme.card}" stroke="${theme.border}" stroke-width="1"/>
-        <text x="12" y="18" fill="${theme.muted}" font-size="10.5" class="mono">${escapeXml(m.label)}</text>
-        <text x="12" y="37" fill="${theme.title}" font-size="16" class="num">${escapeXml(m.value)}</text>
+        <g class="fade" style="animation-delay:${delay}s">
+          <rect width="176" height="46" rx="8" fill="${theme.card}" stroke="${theme.border}" stroke-width="1"/>
+          <text x="12" y="18" fill="${theme.muted}" font-size="10.5" class="mono">${escapeXml(m.label)}</text>
+          <text x="12" y="37" fill="${theme.title}" font-size="16" class="num">${escapeXml(m.value)}</text>
+        </g>
       </g>`;
     })
     .join("");
@@ -127,6 +131,12 @@ function renderStatsSvg(stats, theme) {
     .body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-weight: 500; }
     .num { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-weight: 700; }
     .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes growBar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+    .liveDot { animation: pulse 2.2s ease-in-out infinite; }
+    .fade { animation: fadeIn 0.45s ease-out both; }
+    .barGrow { transform-origin: 0 0; animation: growBar 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both; }
   </style>
   <defs>
     <clipPath id="langBar">
@@ -136,6 +146,7 @@ function renderStatsSvg(stats, theme) {
 
   <rect x="0.75" y="0.75" width="415.5" height="188.5" rx="12" fill="${theme.bg}" stroke="${theme.border}" stroke-width="1.5"/>
   <text x="24" y="34" fill="${theme.title}" font-size="14" class="heading">GitHub Activity</text>
+  <circle cx="326" cy="30" r="3.5" fill="${theme.dot}" class="liveDot"/>
   <text x="392" y="34" text-anchor="end" fill="${theme.muted}" font-size="10.5" class="mono">LIVE SYNC</text>
   <g transform="translate(24, 52)">
     ${metricBoxes}
@@ -148,7 +159,9 @@ function renderStatsSvg(stats, theme) {
   <g transform="translate(458, 54)">
     <rect width="${barWidth}" height="10" rx="5" fill="${theme.barBg}"/>
     <g clip-path="url(#langBar)">
-      ${barSegments}
+      <g class="barGrow">
+        ${barSegments}
+      </g>
     </g>
   </g>
 
